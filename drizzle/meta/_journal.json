@@ -1,5 +1,27 @@
 {
   "version": "7",
   "dialect": "mysql",
-  "entries": []
+  "entries": [
+    {
+      "idx": 0,
+      "version": "5",
+      "when": 1765389003671,
+      "tag": "0000_melted_captain_universe",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "5",
+      "when": 1765389199052,
+      "tag": "0001_stiff_network",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "5",
+      "when": 1765393339776,
+      "tag": "0002_breezy_quasar",
+      "breakpoints": true
+    }
+  ]
 }

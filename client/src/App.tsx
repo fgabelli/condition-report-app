@@ -4,36 +4,46 @@ import NotFound from "@/pages/NotFound";
 import { Route, Switch } from "wouter";
 import ErrorBoundary from "./components/ErrorBoundary";
 import { ThemeProvider } from "./contexts/ThemeContext";
-import Home from "./pages/Home";
+import { LanguageProvider } from "./contexts/LanguageContext";
+
+// Pages
+import Dashboard from "./pages/Dashboard";
+import Reports from "./pages/Reports";
+import ReportEditor from "./pages/ReportEditor";
+import Objects from "./pages/Objects";
+import Lots from "./pages/Lots";
+import Settings from "./pages/Settings";
+import ReportPdf from "./pages/ReportPdf";
+import Notifications from "./pages/Notifications";
 
 function Router() {
-  // make sure to consider if you need authentication for certain routes
   return (
     <Switch>
-      <Route path={"/"} component={Home} />
-      <Route path={"/404"} component={NotFound} />
-      {/* Final fallback route */}
+      <Route path="/" component={Dashboard} />
+      <Route path="/reports" component={Reports} />
+      <Route path="/reports/new" component={ReportEditor} />
+      <Route path="/reports/:id" component={ReportEditor} />
+      <Route path="/reports/:id/pdf" component={ReportPdf} />
+      <Route path="/objects" component={Objects} />
+      <Route path="/lots" component={Lots} />
+      <Route path="/settings" component={Settings} />
+      <Route path="/notifications" component={Notifications} />
+      <Route path="/404" component={NotFound} />
       <Route component={NotFound} />
     </Switch>
   );
 }
 
-// NOTE: About Theme
-// - First choose a default theme according to your design style (dark or light bg), than change color palette in index.css
-//   to keep consistent foreground/background color across components
-// - If you want to make theme switchable, pass `switchable` ThemeProvider and use `useTheme` hook
-
 function App() {
   return (
     <ErrorBoundary>
-      <ThemeProvider
-        defaultTheme="light"
-        // switchable
-      >
-        <TooltipProvider>
-          <Toaster />
-          <Router />
-        </TooltipProvider>
+      <ThemeProvider defaultTheme="light">
+        <LanguageProvider>
+          <TooltipProvider>
+            <Toaster />
+            <Router />
+          </TooltipProvider>
+        </LanguageProvider>
       </ThemeProvider>
     </ErrorBoundary>
   );
