@@ -213,12 +213,12 @@ export default function Objects() {
                   className="pl-9"
                 />
               </div>
-              <Select value={statusFilter} onValueChange={setStatusFilter}>
+              <Select value={statusFilter || "__all__"} onValueChange={(v) => setStatusFilter(v === "__all__" ? "" : v)}>
                 <SelectTrigger className="w-[200px]">
                   <SelectValue placeholder="Tutti gli stati" />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="">Tutti gli stati</SelectItem>
+                  <SelectItem value="__all__">Tutti gli stati</SelectItem>
                   {OBJECT_STATUS.map((s) => (
                     <SelectItem key={s.value} value={s.value}>
                       {language === "it" ? s.labelIt : s.labelEn}

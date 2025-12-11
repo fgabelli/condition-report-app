@@ -62,12 +62,12 @@ export default function Reports() {
                   className="pl-9"
                 />
               </div>
-              <Select value={typeFilter} onValueChange={setTypeFilter}>
+              <Select value={typeFilter || "__all__"} onValueChange={(v) => setTypeFilter(v === "__all__" ? "" : v)}>
                 <SelectTrigger className="w-[180px]">
                   <SelectValue placeholder="Tutti i tipi" />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="">Tutti i tipi</SelectItem>
+                  <SelectItem value="__all__">Tutti i tipi</SelectItem>
                   {REPORT_TYPES.map((t) => (
                     <SelectItem key={t.value} value={t.value}>
                       {language === "it" ? t.labelIt : t.labelEn}
@@ -75,12 +75,12 @@ export default function Reports() {
                   ))}
                 </SelectContent>
               </Select>
-              <Select value={statusFilter} onValueChange={setStatusFilter}>
+              <Select value={statusFilter || "__all__"} onValueChange={(v) => setStatusFilter(v === "__all__" ? "" : v)}>
                 <SelectTrigger className="w-[180px]">
                   <SelectValue placeholder="Tutti gli stati" />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="">Tutti gli stati</SelectItem>
+                  <SelectItem value="__all__">Tutti gli stati</SelectItem>
                   {REPORT_STATUS.map((s) => (
                     <SelectItem key={s.value} value={s.value}>
                       {language === "it" ? s.labelIt : s.labelEn}

@@ -63,3 +63,6 @@
 - [x] Responsive design
 - [x] Navigazione intuitiva
 - [x] Interfaccia multilingua (IT, EN, FR, DE, ES, PT, NL, SV)
+
+## Bug Fix
+- [x] Correggere errore Select.Item con valore vuoto nella pagina Report
