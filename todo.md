@@ -66,3 +66,18 @@
 
 ## Bug Fix
 - [x] Correggere errore Select.Item con valore vuoto nella pagina Report
+
+## Mobile App (Capacitor iOS)
+- [x] Installare e configurare Capacitor
+- [x] Configurare progetto iOS
+- [x] Plugin fotocamera nativa
+- [x] Plugin storage offline (Preferences + Filesystem)
+- [x] Plugin notifiche push
+- [x] Ottimizzazione interfaccia touch (pulsanti grandi, spaziatura)
+- [x] Bottom navigation bar per mobile
+- [x] Modalità ispezione rapida
+- [x] Icone app per tutte le risoluzioni iOS
+- [x] Splash screen
+- [x] Configurazione Info.plist (permessi fotocamera, microfono)
+- [x] Preparazione metadata App Store
+- [x] Guida pubblicazione App Store

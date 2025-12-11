@@ -15,6 +15,8 @@ import Lots from "./pages/Lots";
 import Settings from "./pages/Settings";
 import ReportPdf from "./pages/ReportPdf";
 import Notifications from "./pages/Notifications";
+import QuickInspection from "./pages/QuickInspection";
+import { MobileNavBar, MobileFAB } from "./components/MobileNavBar";
 
 function Router() {
   return (
@@ -28,6 +30,7 @@ function Router() {
       <Route path="/lots" component={Lots} />
       <Route path="/settings" component={Settings} />
       <Route path="/notifications" component={Notifications} />
+      <Route path="/quick-inspection" component={QuickInspection} />
       <Route path="/404" component={NotFound} />
       <Route component={NotFound} />
     </Switch>
@@ -42,6 +45,8 @@ function App() {
           <TooltipProvider>
             <Toaster />
             <Router />
+            <MobileNavBar />
+            <MobileFAB />
           </TooltipProvider>
         </LanguageProvider>
       </ThemeProvider>

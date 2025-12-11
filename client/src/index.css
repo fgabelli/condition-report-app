@@ -175,3 +175,232 @@
     }
   }
 }
+
+/* ========================================
+   MOBILE & iOS SPECIFIC STYLES
+   ======================================== */
+
+/* Safe area insets per iPhone con notch */
+:root {
+  --safe-area-inset-top: env(safe-area-inset-top, 0px);
+  --safe-area-inset-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-area-inset-left: env(safe-area-inset-left, 0px);
+  --safe-area-inset-right: env(safe-area-inset-right, 0px);
+}
+
+/* Padding per safe area bottom (per bottom nav) */
+.safe-area-bottom {
+  padding-bottom: var(--safe-area-inset-bottom);
+}
+
+.safe-area-top {
+  padding-top: var(--safe-area-inset-top);
+}
+
+/* Contenuto principale con spazio per bottom nav su mobile */
+.mobile-content {
+  padding-bottom: calc(4rem + var(--safe-area-inset-bottom));
+}
+
+@media (min-width: 768px) {
+  .mobile-content {
+    padding-bottom: 0;
+  }
+}
+
+/* Touch manipulation per migliore risposta touch */
+.touch-manipulation {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Pulsanti più grandi su mobile */
+@media (max-width: 767px) {
+  .btn-mobile {
+    min-height: 48px;
+    min-width: 48px;
+    padding: 12px 16px;
+  }
+  
+  /* Input più grandi su mobile */
+  input[type="text"],
+  input[type="email"],
+  input[type="number"],
+  input[type="tel"],
+  textarea,
+  select {
+    font-size: 16px !important; /* Previene zoom su iOS */
+    min-height: 48px;
+  }
+}
+
+/* Disabilita selezione testo su elementi interattivi */
+.no-select {
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+/* Animazione feedback touch */
+.touch-feedback {
+  transition: transform 0.1s ease, opacity 0.1s ease;
+}
+
+.touch-feedback:active {
+  transform: scale(0.97);
+  opacity: 0.8;
+}
+
+/* Scrolling fluido su iOS */
+.scroll-smooth {
+  -webkit-overflow-scrolling: touch;
+  scroll-behavior: smooth;
+}
+
+/* Fix per viewport su iOS Safari */
+@supports (-webkit-touch-callout: none) {
+  .min-h-screen {
+    min-height: -webkit-fill-available;
+  }
+}
+
+/* Stili per la bottom navigation */
+.bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: var(--background);
+  border-top: 1px solid var(--border);
+  padding-bottom: var(--safe-area-inset-bottom);
+  z-index: 50;
+}
+
+/* FAB (Floating Action Button) positioning */
+.fab {
+  position: fixed;
+  right: 1rem;
+  bottom: calc(5rem + var(--safe-area-inset-bottom));
+  z-index: 40;
+}
+
+@media (min-width: 768px) {
+  .fab {
+    bottom: 2rem;
+  }
+}
+
+/* Card touch-friendly */
+.card-touch {
+  padding: 1rem;
+  border-radius: var(--radius-lg);
+  background: var(--card);
+  border: 1px solid var(--border);
+  transition: background 0.15s ease;
+}
+
+.card-touch:active {
+  background: var(--muted);
+}
+
+/* Lista item touch-friendly */
+.list-item-touch {
+  display: flex;
+  align-items: center;
+  padding: 1rem;
+  gap: 1rem;
+  border-bottom: 1px solid var(--border);
+  transition: background 0.15s ease;
+}
+
+.list-item-touch:active {
+  background: var(--muted);
+}
+
+.list-item-touch:last-child {
+  border-bottom: none;
+}
+
+/* Header sticky per mobile */
+.mobile-header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: var(--background);
+  padding: 1rem;
+  padding-top: calc(1rem + var(--safe-area-inset-top));
+  border-bottom: 1px solid var(--border);
+}
+
+/* Skeleton loading per mobile */
+.skeleton-mobile {
+  background: linear-gradient(
+    90deg,
+    var(--muted) 25%,
+    var(--muted-foreground) 50%,
+    var(--muted) 75%
+  );
+  background-size: 200% 100%;
+  animation: skeleton-loading 1.5s infinite;
+}
+
+@keyframes skeleton-loading {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+/* Pull to refresh indicator */
+.pull-indicator {
+  display: flex;
+  justify-content: center;
+  padding: 1rem;
+  color: var(--muted-foreground);
+}
+
+/* Swipe actions container */
+.swipe-container {
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* Camera preview overlay */
+.camera-overlay {
+  position: fixed;
+  inset: 0;
+  background: black;
+  z-index: 100;
+}
+
+/* Photo grid per mobile */
+.photo-grid-mobile {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.25rem;
+}
+
+@media (min-width: 640px) {
+  .photo-grid-mobile {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0.5rem;
+  }
+}
+
+/* Fullscreen image viewer */
+.image-viewer {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.95);
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.image-viewer img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
